@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeff Rowley — Economist & Economic Consultant</title>
+<meta name="description" content="Jeff Rowley, economist and economic consultant. UCL PhD in applied and theoretical microeconometrics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Emoji:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F2EC;
+    --card:#FBFAF6;
+    --ink:#00274C;
+    --ink-soft:#4C6882;
+    --line:#919191;
+    --plum:#5F2446;
+    --plum-soft:#7F506B;
+    --amber:#EEAF14;
+    --cyan:#00BDF2;
+    --pill-vshift:0.8px; /* optical correction: all-caps text has no descenders, so naive vertical centering in a pill sits visually high without this nudge */
+    --font-serif:'STIX Two Text', Georgia, 'Times New Roman', serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--font-serif); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--plum); text-decoration:none; border-bottom:1px solid var(--plum-soft);}
+  a:hover{color:var(--plum-soft);}
+  .glyph{font-family:'Noto Emoji', sans-serif; font-style:normal; color:var(--cyan); font-variant-emoji:text;}
+  :focus-visible{outline:2px solid var(--plum); outline-offset:3px;}
+  .wrap{max-width:760px; margin:0 auto; padding:0 24px;}
+
+  /* ---- Nav ---- */
+  nav{
+    position:sticky; top:0; background:var(--paper);
+    border-bottom:1px solid var(--line); z-index:10;
+  }
+  nav .nav-row{display:flex; width:100%;}
+  nav a{
+    flex:1 1 140px; display:flex; align-items:center; justify-content:center; text-align:center;
+    border-bottom:none; color:var(--ink-soft);
+    font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; font-weight:600;
+    padding:14px 10px; border-left:1px solid var(--line);
+  }
+  nav a:first-child{border-left:none;}
+  nav a:hover{color:var(--plum); background:var(--card);}
+
+  /* ---- Hero ---- */
+  .hero{text-align:center; padding:64px 0 48px;}
+  .hero .eyebrow{font-size:.74rem; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-soft); margin:0 0 14px;}
+  h1.name{font-size:clamp(2.5rem,7vw,4rem); font-weight:600; margin:0; letter-spacing:.04em; text-transform:uppercase;}
+  .tagline{font-style:italic; font-size:1.08rem; color:var(--ink-soft); margin:12px auto 0; max-width:520px;}
+
+  /* ---- Sections ---- */
+  section{padding:46px 0;}
+  section + section{border-top:1px solid var(--line);}
+  h2.section-title{
+    font-size:.78rem; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--plum); margin:0 0 26px; font-weight:600;
+  }
+  .about p{font-size:1.02rem; margin:0 0 16px; max-width:640px; text-align:justify; hyphens:auto;}
+
+  /* ---- Research ---- */
+  .paper{border:1px solid var(--line); background:var(--card); padding:20px 22px; margin-bottom:16px; border-radius:2px;}
+  .paper.featured{border-color:var(--plum); border-width:1.4px;}
+  .tag{
+    font-size:.66rem; letter-spacing:.1em; text-transform:uppercase;
+    padding:calc(4px + var(--pill-vshift)) 9px calc(4px - var(--pill-vshift)) 9px;
+    border-radius:30px; display:inline-flex; align-items:center; justify-content:center;
+    line-height:1; margin-bottom:10px; font-weight:600;
+  }
+  .tag.jmp{background:var(--plum); color:var(--card);}
+  .tag.published{background:var(--amber); color:var(--ink);}
+  .tag.submitted{background:var(--cyan); color:#fff;}
+  .paper h3{font-size:1.06rem; margin:0 0 6px; font-weight:600; line-height:1.35;}
+  .paper .venue{font-size:.82rem; color:var(--ink-soft); font-style:italic; margin:0 0 9px;}
+  .paper .venue.tight{margin-bottom:2px;}
+  .paper p{margin:0; font-size:.95rem; text-align:justify; hyphens:auto;}
+
+  .in-progress{margin-top:6px; font-size:.92rem; color:var(--ink-soft);}
+  .in-progress li{margin-bottom:8px;}
+  .in-progress span{color:var(--ink); font-style:italic;}
+
+  /* ---- Teaching / consulting ---- */
+  .plain-list{margin:0; padding:0; list-style:none;}
+  .plain-list li{position:relative; padding-left:18px; margin-bottom:12px; font-size:.98rem;}
+  .plain-list li::before{content:"—"; position:absolute; left:0; color:var(--amber);}
+
+  /* ---- CV / contact ---- */
+  .btn-row{display:flex; gap:14px; flex-wrap:wrap; margin:18px 0 26px; width:100%;}
+  .btn{
+    flex:1 1 160px; display:flex; align-items:center; justify-content:center; text-align:center;
+    border:1px solid var(--plum); color:var(--plum);
+    padding:15px 10px; font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; font-weight:600;
+    border-radius:2px;
+  }
+  .btn:hover{background:var(--plum); color:var(--card);}
+  .btn.solid{background:var(--plum); color:var(--card);}
+  .btn.solid:hover{background:var(--plum-soft); border-color:var(--plum-soft);}
+  .contact-lines{font-size:.95rem; color:var(--ink-soft);}
+  .contact-lines strong{color:var(--ink); font-weight:600;}
+
+  footer{padding:30px 0 50px; text-align:center; font-size:.78rem; color:var(--ink-soft);}
+  footer a{color:var(--ink-soft);}
+
+  @media (max-width:560px){
+    nav a{flex:1 1 45%;}
+  }
+</style>
+</head>
+<body>
+
+  <nav aria-label="Section navigation">
+    <div class="nav-row">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#teaching">Consulting &amp; teaching</a>
+      <a href="#cv">CV &amp; contact</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <section class="hero">
+      <p class="eyebrow">Economist &amp; Economic Consultant</p>
+      <h1 class="name">Jeff Rowley</h1>
+      <p class="tagline">PhD graduate specialising in causal inference and working in antitrust</p>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title">About</h2>
+      <div class="about">
+        <p>I hold a PhD in Economics from University College London (UCL), specialising in microeconometric application and theory. My academic research centred on causal inference and the application of statistical decision theory: identifying the effect of different policy interventions on groups of individuals under weak assumptions, and learning which mix of interventions achieves the best outcome using sequential machine learning methods like contextual bandits algorithms.</p>
+        <p>I currently work as an independent contractor, engaged by the Dante Quaglione Practice at Berkeley Research Group (BRG) in ongoing litigation in the UK and abroad. During quieter periods, I collaborate with Dante on research in competition and innovation.</p>
+        <p>I enjoy the challenge that frontier methods present—the challenge of understanding advanced theory and translating it to useable estimators and code that can be applied to measure real-world effects. My past experience of teaching Economics—including an advanced course in mechanism design at PhD level—and academic speciality demonstrate my adaptability to work in and pursuit of deep knowledge of different areas of Economics and beyond, and of my commitment to rigour.</p>
+      </div>
+    </section>
+
+    <section id="research">
+      <h2 class="section-title">Research</h2>
+
+      <div class="paper featured">
+        <span class="tag jmp">Economics Job Market paper</span>
+        <h3>A Non-Parametric Discrete Instrumental Variable Model with Application to Female Labour Force Participation</h3>
+        <p>Develops a non-parametric instrumental-variable model for settings with a binary outcome, a binary treatment, and a discrete instrument. The model partially identifies treatment effects under weak, falsifiable assumptions, and is applied—via a robust Bayesian approach—to estimate how additional children affect female labour force participation in the US.</p>
+      </div>
+
+      <div class="paper">
+        <span class="tag published">Published</span>
+        <h3>Bandit Algorithms for Policy Learning: Methods, Implementation, and Welfare-Performance</h3>
+        <p class="venue tight"><span class="glyph">&#x1F4D6;&#xFE0E;</span> Japanese Economic Review</p>
+        <p class="venue"><span class="glyph">&#x270D;&#xFE0E;</span> with Toru Kitagawa</p>
+        <p>Studies how a sequential bandit algorithm (EXP4.P) can be used to assign individualised treatments in real time, rather than learning a policy after a trial has ended. Establishes welfare-regret guarantees and tests the proposed approach on data from the US Job Training Partnership Act Study sample.</p>
+      </div>
+
+      <div class="paper">
+        <span class="tag submitted">Submitted</span>
+        <h3>Stochastic Treatment Choice with Empirical Welfare Updating</h3>
+        <p class="venue"><span class="glyph">&#x270D;&#xFE0E;</span> with Toru Kitagawa &amp; H. Lopez</p>
+        <p>Proposes a way to choose assignment rules (who should be treated, and in which way) by assuming a prior over assignment rules and updating this prior using an empirical welfare criterion rather than a likelihood. Derives an optimal updating rule and a tractable variational approximation—with convergence guarantees—applied to data from the US Job Training Partnership Act Study sample.</p>
+      </div>
+
+      <div class="paper">
+        <span class="tag submitted">Submitted</span>
+        <h3>Von Mises–Fisher Distributions and their Statistical Divergence</h3>
+        <p class="venue"><span class="glyph">&#x270D;&#xFE0E;</span> with Toru Kitagawa</p>
+        <p>Derives analytical measures of statistical divergence between von Mises–Fisher distributions—a family of distributions with support on the hypersphere that has broad potential in microeconometric problems involving treatment assignment and discrete choice.</p>
+      </div>
+
+      <p class="in-progress">Also in progress:</p>
+      <ul class="in-progress plain-list">
+        <li><span>A Practical Improvement of the EXP4.P Algorithm for Infinite-Dimensional Expert Classes</span> (with Toru Kitagawa)—Extends the bandit algorithm to make use of outcomes observed during its exploration phase.</li>
+        <li><span>The Effect of Alcohol and Tobacco on Infant Birthweight</span>—Revisits a tax-based identification strategy for the effect of substance use in pregnancy, testing the robustness of its key exclusion assumption.</li>
+      </ul>
+    </section>
+
+    <section id="teaching">
+      <h2 class="section-title">Consulting &amp; Teaching</h2>
+      <ul class="plain-list">
+        <li>Economic consultant applying quantitative methods to commercial and policy questions, and communicating findings to clients.</li>
+        <li>Teaching experience across undergraduate (BSc) and graduate (MSc, MRes, PhD) Economics.</li>
+      </ul>
+    </section>
+
+    <section id="cv">
+      <h2 class="section-title">CV &amp; contact</h2>
+      <div class="btn-row">
+        <a class="btn solid" href="Jeff-Rowley-CV.pdf" target="_blank" rel="noopener">View full CV ↗</a>
+        <a class="btn" href="research.html">All research papers ↗</a>
+      </div>
+      <p class="contact-lines">
+        <span class="glyph">&#x2709;&#xFE0E;</span> <strong>Email</strong> — jeffreyrowley@duck.com
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    Last updated: June 2026
+  </footer>
+
+</body>
+</html>
