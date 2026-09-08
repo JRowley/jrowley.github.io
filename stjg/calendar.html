@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendar — St James the Great, East Malling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Noto+Emoji&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment:#F2EFE6;
+    --parchment-dim:#E8E3D3;
+    --stone:#4B4A45;
+    --ink:#2B2A26;
+    --yew:#1F2E24;
+    --bronze:#A6763D;
+    --bronze-deep:#7C5528;
+    --rule:#D8D0BB;
+
+    --sjtg:#7C3B3B;
+    --sjtg-bg:#F3E4E2;
+    --htbb:#8A6A1F;
+    --htbb-bg:#F1E6C8;
+    --bell:#3F5E45;
+    --bell-bg:#DEE7DA;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--parchment); color:var(--ink); font-family:'Source Serif 4', serif; line-height:1.6;}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 32px;}
+
+  .shell-mark{display:block; object-fit:contain; flex-shrink:0;}
+  .brand .shell-mark{width:32px; height:32px;}
+
+  header{position:sticky; top:0; z-index:10; background:var(--parchment); border-bottom:1px solid var(--rule);}
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; height:76px;}
+  .brand{display:flex; align-items:center; gap:12px; color:var(--yew); text-decoration:none;}
+  .brand-text{font-family:'Source Serif 4', serif; font-weight:500; font-size:18px; letter-spacing:0.01em;}
+  .brand-text span{display:block; font-size:11px; font-weight:400; color:var(--stone); letter-spacing:0.06em; text-transform:uppercase; margin-top:1px;}
+  .navlinks{display:flex; gap:36px; list-style:none;}
+  .navlinks a{color:var(--stone); text-decoration:none; font-size:14.5px; font-weight:500; letter-spacing:0.01em; padding-bottom:4px; border-bottom:1px solid transparent;}
+  .navlinks a:hover{color:var(--yew); border-color:var(--bronze);}
+  .navlinks a.active{color:var(--yew); border-color:var(--bronze);}
+
+  main{padding-bottom:80px;}
+
+  .next-services{padding:76px 32px 0; text-align:center;}
+  .next-services .eyebrow{
+    font-weight:600; font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--bronze-deep);
+  }
+  .next-grid{
+    display:flex; justify-content:center; gap:28px; flex-wrap:wrap;
+    margin-top:26px;
+  }
+  .next-card{
+    width:340px; text-align:left;
+    border:1px solid var(--rule); border-radius:6px; background:var(--parchment-dim);
+    padding:22px 24px;
+  }
+  .next-card h3{
+    font-size:12px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--bronze-deep); margin-bottom:12px; white-space:nowrap;
+  }
+  .next-card .service-name{font-size:16px; font-weight:500; color:var(--yew);}
+  .next-card .service-when{margin-top:5px; font-size:13px; color:var(--stone);}
+  .next-card .service-empty{font-size:13px; color:var(--stone); font-style:italic;}
+
+  .shell-divider{display:flex; justify-content:center; padding:32px 0;}
+  .shell-divider .shell-mark{width:52px; height:52px;}
+
+  .month-nav{
+    display:flex; align-items:center; justify-content:center; gap:18px;
+    padding:0 32px 36px; position:relative;
+  }
+  .month-nav button{
+    width:34px; height:34px; flex-shrink:0;
+    border:1px solid var(--rule); border-radius:4px; background:var(--parchment);
+    color:var(--yew); font-family:'Source Serif 4', serif; font-size:17px; line-height:1;
+    cursor:pointer;
+  }
+  .month-nav button:hover{border-color:var(--bronze); color:var(--bronze-deep);}
+  .month-label{font-size:18px; font-weight:500; color:var(--yew); min-width:220px; text-align:center;}
+  .month-jump{
+    background:none; border:none; padding:0; cursor:pointer;
+    font-family:'Noto Emoji', sans-serif; font-size:22px; line-height:1;
+    color:var(--bronze); flex-shrink:0;
+  }
+  .month-jump:hover{color:var(--bronze-deep);}
+  .month-input{
+    position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;
+  }
+
+  .month-group{margin-bottom:44px;}
+
+  .day-group{
+    display:flex; gap:24px;
+    padding:22px 0; border-bottom:1px solid var(--rule);
+  }
+  #calendar-content .day-group:last-child{border-bottom:none;}
+
+  .date-badge{
+    flex-shrink:0; width:64px; text-align:center;
+    border:1px solid var(--rule); border-radius:4px; background:var(--parchment-dim);
+    padding:8px 0 10px;
+  }
+  .date-badge .weekday{
+    display:block; font-family:system-ui, sans-serif; font-size:10.5px; font-weight:600;
+    letter-spacing:0.06em; text-transform:uppercase; color:var(--bronze-deep);
+  }
+  .date-badge .daynum{
+    display:block; font-size:18px; font-weight:500; color:var(--yew); line-height:1.5;
+  }
+
+  .day-events{flex:1; min-width:0; display:flex; flex-direction:column; gap:16px;}
+
+  .event-row{display:flex; gap:18px; align-items:flex-start;}
+  .event-row.has-details{cursor:pointer;}
+  .event-time{
+    width:80px; flex-shrink:0;
+    font-size:13.5px; color:var(--stone); font-variant-numeric:tabular-nums;
+    padding-top:3px;
+  }
+
+  .event-body{flex:1; min-width:0;}
+  .event-name{font-size:18px; font-weight:500; color:var(--ink);}
+  .event-meta{display:flex; align-items:center; gap:10px; margin-top:6px; flex-wrap:wrap;}
+  .location-tag{
+    display:inline-block; font-size:12px; font-weight:600; letter-spacing:0.02em;
+    padding:2px 10px; border-radius:3px;
+  }
+  .details-toggle{font-size:12px; color:var(--bronze-deep); text-decoration:underline; text-underline-offset:2px;}
+  .event-desc{display:none; margin-top:8px; color:var(--stone); font-size:14.5px; max-width:60ch;}
+  .event-row.expanded .event-desc{display:block;}
+
+  .state-msg{
+    text-align:center; padding:48px 32px; color:var(--stone); font-size:15px;
+  }
+  .state-msg.error{color:var(--bronze-deep);}
+
+  footer{border-top:1px solid var(--rule); padding:28px 0;}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:var(--stone); letter-spacing:0.04em;}
+
+  @media (max-width:780px){
+    .navlinks{display:none;}
+  }
+  @media (max-width:560px){
+    .next-services{padding:48px 24px 0;}
+    .next-grid{gap:16px;}
+    .next-card{width:100%; max-width:340px;}
+    .next-card h3{white-space:normal;}
+    .month-nav{padding:8px 24px 28px; gap:12px;}
+    .month-label{font-size:19px; min-width:0;}
+    .month-jump{font-size:19px;}
+    .day-group{gap:14px;}
+    .date-badge{width:52px; padding:6px 0 8px;}
+    .event-row{flex-direction:column; gap:4px;}
+    .event-time{width:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="brand" href="index.html">
+      <img class="shell-mark" src="images/shell-mark.png" alt="">
+      <span class="brand-text">St James the Great<span>East Malling</span></span>
+    </a>
+    <ul class="navlinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="#">Give</a></li>
+      <li><a href="life-events.html">Life events</a></li>
+      <li><a href="safeguarding.html">Safeguarding</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="next-services">
+  <div class="eyebrow">Upcoming services</div>
+  <div class="next-grid">
+    <div class="next-card">
+      <h3>St James the Great &middot; East Malling</h3>
+      <div id="next-em">Loading…</div>
+    </div>
+    <div class="next-card">
+      <h3>Holy Trinity &middot; Larkfield</h3>
+      <div id="next-lf">Loading…</div>
+    </div>
+  </div>
+</div>
+
+<div class="shell-divider">
+  <img class="shell-mark" src="images/shell-mark.png" alt="">
+</div>
+
+<main class="wrap">
+  <div class="month-nav">
+    <button id="prev-month" type="button" aria-label="Previous month">&#8249;</button>
+    <div class="month-label" id="month-label">&nbsp;</div>
+    <button id="next-month" type="button" aria-label="Next month">&#8250;</button>
+    <button id="jump-month" type="button" class="month-jump" aria-label="Jump to month">&#128197;&#xFE0E;</button>
+    <input type="month" id="month-input" class="month-input" aria-label="Choose a month">
+  </div>
+  <div id="calendar-content">
+    <div class="state-msg" id="state-msg">Loading upcoming events…</div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>St James the Great · East Malling</span>
+    <span>&copy; PCC SJTG 2026</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ---- Configuration ----------------------------------------------------
+  var SHEET_ID = '167pIjeBD6EWXWVl7Xgdal_otZyrSYKVrX0IkJUxtvFA';
+  var SHEET_NAME = 'Upcoming events';
+  var GVIZ_URL = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID +
+    '/gviz/tq?tqx=out:json&sheet=' + encodeURIComponent(SHEET_NAME);
+
+  // Colour treatment per location. Add an entry here if a new location
+  // appears in the sheet; unmatched locations fall back to a neutral tag.
+  var LOCATION_STYLES = {
+    'St James the Great': { fg: 'var(--sjtg)', bg: 'var(--sjtg-bg)' },
+    'Holy Trinity':        { fg: 'var(--htbb)', bg: 'var(--htbb-bg)' },
+    '(Belltower) St James the Great': { fg: 'var(--bell)', bg: 'var(--bell-bg)' }
+  };
+  var FALLBACK_STYLE = { fg: 'var(--stone)', bg: 'var(--parchment-dim)' };
+
+  // Maps the sheet's church names to the village labels used in the
+  // "Next services" cards.
+  var NEXT_SERVICE_SLOTS = [
+    { location: 'St James the Great', el: document.getElementById('next-em') },
+    { location: 'Holy Trinity', el: document.getElementById('next-lf') }
+  ];
+
+  var contentEl = document.getElementById('calendar-content');
+  var stateEl = document.getElementById('state-msg');
+  var monthLabelEl = document.getElementById('month-label');
+  var prevBtn = document.getElementById('prev-month');
+  var nextBtn = document.getElementById('next-month');
+  var jumpBtn = document.getElementById('jump-month');
+  var monthInput = document.getElementById('month-input');
+
+  function setState(msg, isError){
+    contentEl.innerHTML = '';
+    var el = document.createElement('div');
+    el.className = 'state-msg' + (isError ? ' error' : '');
+    el.textContent = msg;
+    contentEl.appendChild(el);
+  }
+
+  function styleFor(location){
+    return LOCATION_STYLES[location] || FALLBACK_STYLE;
+  }
+
+  // Google's gviz endpoint wraps its JSON in a JS function call. Strip that
+  // wrapper so we can JSON.parse the payload.
+  function parseGvizResponse(text){
+    var start = text.indexOf('{');
+    var end = text.lastIndexOf('}');
+    if (start === -1 || end === -1) throw new Error('Unexpected response format');
+    return JSON.parse(text.substring(start, end + 1));
+  }
+
+  // A gviz cell for a Date/DateTime column looks like {v: "Date(2026,7,23)", f: "..."}.
+  // We prefer the formatted string (f) when it exists, since that already
+  // reflects the sheet's own display format.
+  function cellText(cell){
+    if (!cell) return '';
+    if (typeof cell.f === 'string' && cell.f.length) return cell.f;
+    if (cell.v === null || cell.v === undefined) return '';
+    return String(cell.v);
+  }
+
+  function cellBool(cell){
+    return !!(cell && cell.v === true);
+  }
+
+  // Sheet times are formatted like "10:00:00 AM"; drop the seconds for display.
+  function shortTime(t){
+    return t.replace(/^(\d{1,2}:\d{2}):\d{2}/, '$1');
+  }
+
+  var WEEKDAY_NAMES = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  // Parses a gviz Date(y,m,d) value into a real Date object for sorting,
+  // falling back to the formatted string via Date.parse if needed.
+  function parseDateCell(cell){
+    if (cell && typeof cell.v === 'string' && cell.v.indexOf('Date(') === 0){
+      var parts = cell.v.substring(5, cell.v.length - 1).split(',').map(Number);
+      // gviz months are zero-indexed, matching JS Date's constructor
+      return new Date(parts[0], parts[1], parts[2] || 1);
+    }
+    var fallback = new Date(cellText(cell));
+    return isNaN(fallback.getTime()) ? new Date(8640000000000000) : fallback;
+  }
+
+  // ---- Month state --------------------------------------------------------
+  var allRows = [];
+  var today = new Date();
+  var currentYear = today.getFullYear();
+  var currentMonth = today.getMonth();
+
+  function updateMonthLabel(){
+    monthLabelEl.textContent = MONTH_NAMES[currentMonth] + ' ' + currentYear;
+    monthInput.value = currentYear + '-' + String(currentMonth + 1).padStart(2, '0');
+  }
+
+  function renderNextServices(){
+    var startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+    NEXT_SERVICE_SLOTS.forEach(function(slot){
+      if (!slot.el) return;
+
+      var next = allRows.filter(function(r){
+        return r.isService && r.location === slot.location && r.dateObj >= startOfToday;
+      })[0];
+
+      slot.el.innerHTML = '';
+
+      if (!next){
+        var empty = document.createElement('div');
+        empty.className = 'service-empty';
+        empty.textContent = 'No services currently scheduled.';
+        slot.el.appendChild(empty);
+        return;
+      }
+
+      var name = document.createElement('div');
+      name.className = 'service-name';
+      name.textContent = next.name;
+      slot.el.appendChild(name);
+
+      var when = document.createElement('div');
+      when.className = 'service-when';
+      when.textContent = WEEKDAY_NAMES[next.dateObj.getDay()] + ' ' + next.dateObj.getDate() +
+        ' ' + MONTH_NAMES[next.dateObj.getMonth()] + ' · ' + shortTime(next.time);
+      slot.el.appendChild(when);
+    });
+  }
+
+  function renderCurrentMonth(){
+    updateMonthLabel();
+
+    var rows = allRows.filter(function(r){
+      return r.dateObj.getFullYear() === currentYear && r.dateObj.getMonth() === currentMonth;
+    });
+
+    contentEl.innerHTML = '';
+
+    if (!rows.length){
+      setState('No events are listed for ' + MONTH_NAMES[currentMonth] + ' ' + currentYear + '.');
+      return;
+    }
+
+    // Group the month's rows by calendar day, in chronological order.
+    var dayGroups = [];
+    var dayIndex = {};
+    rows.forEach(function(row){
+      var dayKey = row.dateObj.getDate();
+      if (!dayIndex.hasOwnProperty(dayKey)){
+        dayIndex[dayKey] = dayGroups.length;
+        dayGroups.push({ dateObj: row.dateObj, events: [] });
+      }
+      dayGroups[dayIndex[dayKey]].events.push(row);
+    });
+
+    var monthSection = document.createElement('div');
+    monthSection.className = 'month-group';
+
+    dayGroups.forEach(function(day){
+      var dayRow = document.createElement('div');
+      dayRow.className = 'day-group';
+
+      var badge = document.createElement('div');
+      badge.className = 'date-badge';
+      var weekday = document.createElement('span');
+      weekday.className = 'weekday';
+      weekday.textContent = WEEKDAY_NAMES[day.dateObj.getDay()];
+      var daynum = document.createElement('span');
+      daynum.className = 'daynum';
+      daynum.textContent = day.dateObj.getDate();
+      badge.appendChild(weekday);
+      badge.appendChild(daynum);
+      dayRow.appendChild(badge);
+
+      var eventsWrap = document.createElement('div');
+      eventsWrap.className = 'day-events';
+
+      day.events.forEach(function(ev){
+        var row = document.createElement('div');
+        row.className = 'event-row';
+        var hasDetails = !!ev.description;
+        if (hasDetails) row.classList.add('has-details');
+
+        var time = document.createElement('div');
+        time.className = 'event-time';
+        time.textContent = ev.time;
+        row.appendChild(time);
+
+        var body = document.createElement('div');
+        body.className = 'event-body';
+
+        var name = document.createElement('div');
+        name.className = 'event-name';
+        name.textContent = ev.name;
+        body.appendChild(name);
+
+        var meta = document.createElement('div');
+        meta.className = 'event-meta';
+        if (ev.location){
+          var tag = document.createElement('span');
+          var s = styleFor(ev.location);
+          tag.className = 'location-tag';
+          tag.style.color = s.fg;
+          tag.style.background = s.bg;
+          tag.textContent = ev.location;
+          meta.appendChild(tag);
+        }
+        var toggle = null;
+        if (hasDetails){
+          toggle = document.createElement('span');
+          toggle.className = 'details-toggle';
+          toggle.textContent = 'Details';
+          meta.appendChild(toggle);
+        }
+        body.appendChild(meta);
+
+        if (hasDetails){
+          var desc = document.createElement('div');
+          desc.className = 'event-desc';
+          desc.textContent = ev.description;
+          body.appendChild(desc);
+
+          row.addEventListener('click', function(){
+            var expanded = row.classList.toggle('expanded');
+            toggle.textContent = expanded ? 'Hide details' : 'Details';
+          });
+        }
+
+        row.appendChild(body);
+        eventsWrap.appendChild(row);
+      });
+
+      dayRow.appendChild(eventsWrap);
+      monthSection.appendChild(dayRow);
+    });
+
+    contentEl.appendChild(monthSection);
+  }
+
+  prevBtn.addEventListener('click', function(){
+    currentMonth -= 1;
+    if (currentMonth < 0){ currentMonth = 11; currentYear -= 1; }
+    renderCurrentMonth();
+  });
+  nextBtn.addEventListener('click', function(){
+    currentMonth += 1;
+    if (currentMonth > 11){ currentMonth = 0; currentYear += 1; }
+    renderCurrentMonth();
+  });
+  jumpBtn.addEventListener('click', function(){
+    if (typeof monthInput.showPicker === 'function'){
+      monthInput.showPicker();
+    } else {
+      monthInput.focus();
+      monthInput.click();
+    }
+  });
+  monthInput.addEventListener('change', function(){
+    if (!monthInput.value) return;
+    var parts = monthInput.value.split('-');
+    currentYear = Number(parts[0]);
+    currentMonth = Number(parts[1]) - 1;
+    renderCurrentMonth();
+  });
+
+  fetch(GVIZ_URL)
+    .then(function(res){
+      if (!res.ok) throw new Error('Sheet request failed (' + res.status + ')');
+      return res.text();
+    })
+    .then(function(text){
+      var data = parseGvizResponse(text);
+      var table = data.table;
+      if (!table || !table.rows) throw new Error('No data returned');
+
+      allRows = table.rows
+        .map(function(r){
+          var c = r.c || [];
+          return {
+            isService: cellBool(c[0]),
+            dateObj: parseDateCell(c[3]),
+            name: cellText(c[1]),
+            location: cellText(c[2]),
+            time: cellText(c[4]),
+            description: cellText(c[5])
+          };
+        })
+        .filter(function(r){ return r.name; })
+        .sort(function(a, b){ return a.dateObj - b.dateObj; });
+
+      renderNextServices();
+      renderCurrentMonth();
+    })
+    .catch(function(err){
+      console.error('Calendar fetch failed:', err);
+      NEXT_SERVICE_SLOTS.forEach(function(slot){
+        if (slot.el) slot.el.textContent = 'Unavailable right now.';
+      });
+      updateMonthLabel();
+      setState('The calendar could not be loaded right now. Please try again later.', true);
+    });
+})();
+</script>
+
+</body>
+</html>

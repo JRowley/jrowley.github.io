@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life events — St James the Great, East Malling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment:#F2EFE6;
+    --parchment-dim:#E8E3D3;
+    --stone:#4B4A45;
+    --ink:#2B2A26;
+    --yew:#1F2E24;
+    --bronze:#A6763D;
+    --bronze-deep:#7C5528;
+    --sage:#7C8A76;
+    --rule:#D8D0BB;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--parchment); color:var(--ink); font-family:'Source Serif 4', serif; line-height:1.6;}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 32px;}
+
+  .shell-mark{display:block; object-fit:contain; flex-shrink:0;}
+  .brand .shell-mark{width:32px; height:32px;}
+  .shell-divider .shell-mark{width:52px; height:52px;}
+
+  header{position:sticky; top:0; z-index:10; background:var(--parchment); border-bottom:1px solid var(--rule);}
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; height:76px;}
+  .brand{display:flex; align-items:center; gap:12px; color:var(--yew); text-decoration:none;}
+  .brand-text{font-family:'Source Serif 4', serif; font-weight:500; font-size:18px; letter-spacing:0.01em;}
+  .brand-text span{display:block; font-family:'Source Serif 4', serif; font-size:11px; font-weight:400; color:var(--stone); letter-spacing:0.06em; text-transform:uppercase; margin-top:1px;}
+  .navlinks{display:flex; gap:36px; list-style:none;}
+  .navlinks a{color:var(--stone); text-decoration:none; font-size:14.5px; font-weight:500; letter-spacing:0.01em; padding-bottom:4px; border-bottom:1px solid transparent; transition:color .15s, border-color .15s;}
+  .navlinks a:hover{color:var(--yew); border-color:var(--bronze);}
+  .navlinks a.active{color:var(--yew); border-color:var(--bronze);}
+
+  .hero{padding:76px 0 0;}
+  .note-block{padding:32px 0 0;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:stretch;}
+  .hero-copy{display:flex; flex-direction:column; justify-content:space-between;}
+  .eyebrow{font-family:'Source Serif 4', serif; font-weight:600; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--bronze-deep); margin-bottom:18px; max-width:none;}
+  h1.display{font-family:'Source Serif 4', serif; font-weight:400; font-size:52px; line-height:1.06; color:var(--yew); letter-spacing:-0.01em; max-width:none;}
+  h1.display em{font-style:italic; font-weight:300; color:var(--bronze-deep);}
+  .lede{margin-top:22px; font-size:17px; color:var(--stone); max-width:none; text-align:justify; hyphens:auto;}
+  .inline-link{color:var(--bronze-deep); text-decoration-color:var(--bronze); text-underline-offset:2px;}
+  .inline-link:hover{color:var(--yew);}
+
+  .arch-frame{position:relative; aspect-ratio:3/4; background:var(--stone); overflow:hidden;}
+  .arch-frame img{width:100%; height:100%; object-fit:cover; display:block;}
+  .arch-frame .cap{position:absolute; left:0; right:0; bottom:0; padding:16px 22px; background:linear-gradient(0deg, rgba(31,46,36,.88), transparent); color:var(--parchment); text-align:center; font-family:'Source Serif 4', serif; font-size:11.5px; letter-spacing:0.05em;}
+
+  .event-list{border-top:1px solid var(--rule);}
+  .event-row{display:flex; align-items:center; gap:24px; padding:22px 0; border-bottom:1px solid var(--rule);}
+  .event-date{flex-shrink:0; width:56px; text-align:center;}
+  .event-date .day{font-family:'Source Serif 4', serif; font-size:26px; color:var(--yew); line-height:1;}
+  .event-date .month{display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--bronze-deep); font-weight:600; margin-top:4px;}
+  .event-body{flex:1; min-width:0;}
+  .event-body .title{font-size:16px; font-weight:500; color:var(--yew);}
+  .event-body .meta{font-size:13px; color:var(--stone); margin-top:3px;}
+  .hero-events{border-top:1px solid var(--rule); border-bottom:none; margin-top:22px;}
+  .hero-events .event-row{padding:14px 0;}
+  .hero-events .event-row:last-child{border-bottom:1px solid var(--rule);}
+  .role-list .event-date{width:150px; text-align:left;}
+  .role-list .event-date .day{
+    font-family:'Source Serif 4', serif;
+    font-size:12px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    line-height:1.3;
+    color:var(--bronze-deep);
+  }
+  .hero-events.role-list .event-date{width:36px; text-align:left;}
+  .hero-events.role-list .event-date .day{
+    font-family:'Source Serif 4', serif;
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:0;
+    color:var(--bronze-deep);
+  }
+  .hero-events .title a{color:inherit; text-decoration:none;}
+  .hero-events .title a:hover{color:var(--bronze-deep);}
+
+  .shell-divider{display:flex; justify-content:center; padding:32px 0; color:var(--bronze);}
+
+  .about{padding-bottom:32px;}
+  h2.section-title{font-family:'Source Serif 4', serif; font-weight:400; font-size:32px; color:var(--yew); line-height:1.15; margin-bottom:22px; text-align:center;}
+  .about-body p{color:var(--stone); font-size:17px; line-height:1.6; max-width:none; text-align:justify; hyphens:auto;}
+  .about-body p strong{color:var(--yew);}
+  .about-body p + p{margin-top:1em;}
+  .placeholder-note{margin-top:14px; padding:16px 20px; background:var(--parchment-dim); border-left:2px solid var(--bronze); font-size:14.5px; color:var(--stone); text-align:left;}
+  .placeholder-note strong{color:var(--yew);}
+
+  .life-event{padding:0 0 8px; scroll-margin-top:96px;}
+
+  footer{border-top:1px solid var(--rule); padding:28px 0;}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; font-family:'Source Serif 4', serif; font-size:11.5px; color:var(--stone); letter-spacing:0.04em;}
+
+  @media (max-width:780px){
+    .hero-grid{grid-template-columns:1fr;}
+    .arch-frame{order:-1; aspect-ratio:16/10;}
+    h1.display{font-size:38px;}
+    .navlinks{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="brand" href="index.html">
+      <img class="shell-mark" src="images/shell-mark.png" alt="">
+      <span class="brand-text">St James the Great<span>East Malling</span></span>
+    </a>
+    <ul class="navlinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="calendar.html">Calendar</a></li>
+      <li><a href="#">Give</a></li>
+      <li><a href="safeguarding.html">Safeguarding</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">Church of England · Bradbourne Benefice</div>
+      <h1 class="display">Marking all of<br><em>life's moments</em></h1>
+      <p class="lede">Whatever brings you to us — a baptism, a wedding, a funeral, or a service of thanksgiving — St James the Great has marked these moments for the people of East Malling for centuries. You don't need to be a regular worshipper to ask.</p>
+      <div class="event-list hero-events role-list">
+        <div class="event-row">
+          <div class="event-date"><span class="day">01</span></div>
+          <div class="event-body">
+            <div class="title"><a href="#baptisms" class="inline-link">Baptisms &amp; Confirmation</a></div>
+            <div class="meta">Christenings, confirmation, and thanksgiving services</div>
+          </div>
+        </div>
+        <div class="event-row">
+          <div class="event-date"><span class="day">02</span></div>
+          <div class="event-body">
+            <div class="title"><a href="#weddings" class="inline-link">Weddings</a></div>
+            <div class="meta">Church of England weddings and blessings</div>
+          </div>
+        </div>
+        <div class="event-row">
+          <div class="event-date"><span class="day">03</span></div>
+          <div class="event-body">
+            <div class="title"><a href="#funerals" class="inline-link">Funerals</a></div>
+            <div class="meta">Services in Church, at the crematorium, or in the churchyard</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="arch-frame">
+      <img src="images/hero-life-events.jpg" alt="Floral archway at the entrance to St James the Great">
+      <div class="cap">Church Walk, East Malling, Kent ME19 6AG</div>
+    </div>
+  </div>
+</section>
+
+<section class="note-block wrap">
+  <div class="placeholder-note"><strong>Not sure where to start?</strong> Contact the vicar directly — by phone, email, or by coming along to a Sunday service. It is never too early to get in touch.</div>
+</section>
+
+<div class="shell-divider">
+  <img class="shell-mark" src="images/shell-mark.png" alt="">
+</div>
+
+<section class="about wrap">
+
+  <div class="life-event" id="baptisms">
+    <h2 class="section-title">Baptisms &amp; Confirmation</h2>
+    <div class="about-body">
+      <p>Baptisms (often called christenings) and confirmation preparation take place throughout the year at St James the Great.</p>
+      <p><strong>Who can be baptised and confirmed at St James the Great?</strong> Anyone can be baptised, though confirmation is generally reserved for those around 12 years old (exceptions need the Bishop's permission, arranged through the vicar). Adults who are baptised usually proceed to confirmation at the earliest opportunity.</p>
+      <p><strong>Interested in baptism? </strong> Baptisms take place on Sundays, either shortly after the main service or as part of it — other times are only considered in exceptional circumstances. St James the Great is popular for baptism, so summer dates often go early. There is no charge for baptism or confirmation, though a offering of around £50, according to your means, is both appropriate and very welcome.</p>
+      <p>There are normally three godparents, though you can have more. They must be baptised Christians — ideally confirmed too, though this is not always possible.</p>
+      <p><strong>Interested in confirmation?</strong> Confirmation itself is administered by the Bishop on certain occasions through the year, usually preceded by a preparation programme that begins around June. Afterwards, a person is a full member of the Church, entitled to receive Holy Communion and able to act as a godparent.</p>
+      <div class="placeholder-note"><strong>Not sure?</strong> A service of thanksgiving for the birth of a child is available instead, should you feel that baptism is not right for you at your current stage of faith.</div>
+    </div>
+  </div>
+
+  <div class="shell-divider">
+    <img class="shell-mark" src="images/shell-mark.png" alt="">
+  </div>
+
+  <div class="life-event" id="weddings">
+    <h2 class="section-title">Weddings</h2>
+    <div class="about-body">
+      <p>Congratulations on your forthcoming wedding.</p>
+      <p>St James the Great is a striking setting for a wedding, only a short distance from popular Kentish reception venues such as Bradbourne House. The church can seat a good-sized congregation, and you can choose to have a traditional pipe organ or recorded music, a robed choir, and bells to mark the day. The vicar takes a flexible approach to what your day looks like.</p>
+      <p><strong>Who can be married at St James the Great?</strong> To marry at St James the Great, you will generally need what is known as a "<a href="https://www.yourchurchwedding.org/article/legal-requirements/" class="inline-link">qualifying connection</a>" — a recognised legal reason to marry in East Malling. Even without a qualifying connection, regular worship at St James the Great for six months or more is sufficient — so it is always possible to build a qualifying connection by coming along to Sunday services. There are some further legal requirements too, which the vicar can talk you through.</p>
+      <p>If you intend to marry at a civic venue, you can always request a service of blessing at St James the Great following your civil ceremony.</p>
+      <p><strong>How much does a church wedding cost?</strong> The overall cost depends on what you would like included — booking an organist or the choir, for instance, comes with an additional fee — but the basic fee, covering the church, the minister, all administration, and your certificate, is in the region of £500.</p>
+      <div class="placeholder-note"><strong>Want to get married at St James the Great?</strong> The vicar can talk you through booking, the legal preliminaries, costs, and what to include in the service. 
+    </div>
+  </div>
+
+  <div class="shell-divider">
+    <img class="shell-mark" src="images/shell-mark.png" alt="">
+  </div>
+
+  <div class="life-event" id="funerals">
+    <h2 class="section-title">Funerals</h2>
+    <div class="about-body">
+      <p>The Church of England is here for everyone — regular churchgoer or not. St James the Great will conduct a funeral service for anyone who wishes to hold one in our ancient and reverent building, and our clergy are equally willing to conduct services at the crematorium.</p>
+      <p><strong>Can St James the Great accomodate my loved one's wishes?</strong> Only Christian funerals can be performed at St James the Great, but the clergy are very willing to work with your funeral director to make the day reflect your loved one's wishes as closely as possible — bells, choir, organ, and recorded music can all be arranged.</p>
+      <p>More information about funerals in the Church of England is available <a href="https://churchofenglandfunerals.org" class="inline-link">here</a>.</p>
+      <p><strong>Who can be buried at St James the Great?</strong> The churchyard of St James the Great remains open for burials and the interment of ashes for those who have lived in East Malling.</p>
+      <div class="placeholder-note"><strong>Struggling with the loss of a loved one?</strong> St James the Great can be a place of comfort for you — whether to sit in silent contemplation or to find solace in the conmfort of a community.</div>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>St James the Great · East Malling</span>
+    <span>&copy; PCC SJTG 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>

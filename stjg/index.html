@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>St James the Great, East Malling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment:#F2EFE6;
+    --parchment-dim:#E8E3D3;
+    --stone:#4B4A45;
+    --ink:#2B2A26;
+    --yew:#1F2E24;
+    --bronze:#A6763D;
+    --bronze-deep:#7C5528;
+    --sage:#7C8A76;
+    --rule:#D8D0BB;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--parchment);
+    color:var(--ink);
+    font-family:'Source Serif 4', serif;
+    line-height:1.6;
+  }
+  .wrap{max-width:1040px; margin:0 auto; padding:0 32px;}
+
+  /* ---------- shell mark ---------- */
+  .shell-mark{
+    display:block;
+    object-fit:contain;
+    flex-shrink:0;
+  }
+  .brand .shell-mark{width:32px; height:32px;}
+  .shell-divider .shell-mark{width:52px; height:52px;}
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky; top:0; z-index:10;
+    background:var(--parchment);
+    border-bottom:1px solid var(--rule);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:76px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:12px;
+    color:var(--yew); text-decoration:none;
+  }
+  .brand .shell{width:28px; height:28px; color:var(--bronze-deep);}
+  .brand-text{
+    font-family:'Source Serif 4', serif;
+    font-weight:500;
+    font-size:18px;
+    letter-spacing:0.01em;
+  }
+  .brand-text span{display:block; font-family:'Source Serif 4', serif; font-size:11px; font-weight:400; color:var(--stone); letter-spacing:0.06em; text-transform:uppercase; margin-top:1px;}
+  .navlinks{display:flex; gap:36px; list-style:none;}
+  .navlinks a{
+    color:var(--stone); text-decoration:none; font-size:14.5px; font-weight:500;
+    letter-spacing:0.01em;
+    padding-bottom:4px;
+    border-bottom:1px solid transparent;
+    transition:color .15s, border-color .15s;
+  }
+  .navlinks a:hover{color:var(--yew); border-color:var(--bronze);}
+
+  .nav-toggle{
+    display:none;
+    background:none; border:none; cursor:pointer;
+    width:32px; height:32px;
+    padding:0;
+    flex-direction:column; justify-content:center; gap:5px;
+  }
+  .nav-toggle span{
+    display:block; height:1.5px; width:100%;
+    background:var(--yew);
+  }
+  .mobile-panel{
+    display:none;
+    flex-direction:column;
+    border-top:1px solid var(--rule);
+    background:var(--parchment);
+  }
+  .mobile-panel.open{display:flex;}
+  .mobile-panel a{
+    padding:16px 32px;
+    color:var(--yew);
+    text-decoration:none;
+    font-size:15px; font-weight:500;
+    border-bottom:1px solid var(--rule);
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:76px 0 0;}
+  .note-block{padding:32px 0 0;}
+  .placeholder-note{
+    padding:16px 20px;
+    background:var(--parchment-dim);
+    border-left:2px solid var(--bronze);
+    font-size:14.5px;
+    color:var(--stone);
+  }
+  .placeholder-note strong{color:var(--yew);}
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:stretch;
+  }
+  .hero-copy{
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .eyebrow{
+    font-family:'Source Serif 4', serif;
+    font-weight:600;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--bronze-deep);
+    margin-bottom:18px;
+    max-width:none;
+  }
+  h1.display{
+    font-family:'Source Serif 4', serif;
+    font-weight:400;
+    font-size:52px;
+    line-height:1.06;
+    color:var(--yew);
+    letter-spacing:-0.01em;
+    max-width:none;
+  }
+  h1.display em{font-style:italic; font-weight:300; color:var(--bronze-deep);}
+  .lede{
+    margin-top:22px;
+    font-size:17px;
+    color:var(--stone);
+    max-width:none;
+    text-align:justify;
+    hyphens:auto;
+  }
+  .inline-link{
+    color:var(--bronze-deep);
+    text-decoration-color:var(--bronze);
+    text-underline-offset:2px;
+  }
+  .inline-link:hover{color:var(--yew);}
+  .cta-row{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+  .btn{
+    font-family:'Source Serif 4', serif;
+    font-size:14.5px; font-weight:600;
+    padding:13px 24px;
+    text-decoration:none;
+    border-radius:2px;
+    letter-spacing:0.01em;
+  }
+  .btn-primary{background:var(--yew); color:var(--parchment);}
+  .btn-secondary{border:1px solid var(--stone); color:var(--yew);}
+
+  .service-card{
+    border-top:1px solid var(--rule);
+    padding-top:20px;
+    display:flex; gap:32px;
+    font-family:'Source Serif 4', serif;
+    font-size:13px;
+  }
+  .service-card div span{display:block; color:var(--stone); font-size:11px; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:5px;}
+  .service-card div strong{color:var(--yew); font-size:15px; font-weight:500;}
+
+  /* plain rectangle, real photo */
+  .arch-frame{
+    position:relative;
+    aspect-ratio:3/4;
+    background:var(--stone);
+    overflow:hidden;
+  }
+  .arch-frame img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .arch-frame .cap{
+    position:absolute; left:0; right:0; bottom:0;
+    padding:16px 22px;
+    background:linear-gradient(0deg, rgba(31,46,36,.88), transparent);
+    color:var(--parchment);
+    text-align:center;
+    font-family:'Source Serif 4', serif;
+    font-size:11.5px;
+    letter-spacing:0.05em;
+  }
+
+  /* ---------- shell divider ---------- */
+  .shell-divider{
+    display:flex; justify-content:center;
+    padding:32px 0;
+    color:var(--bronze);
+  }
+  .shell-divider svg{width:64px; height:36px;}
+
+  /* ---------- about teaser ---------- */
+  .about{padding-bottom:32px;}
+  .lede-block{
+    font-family:'Source Serif 4', serif;
+    font-size:17px;
+    line-height:1.6;
+    color:var(--stone);
+    max-width:none;
+  }
+  .about-head{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:56px;
+    align-items:start;
+  }
+  h2.section-title{
+    font-family:'Source Serif 4', serif;
+    font-weight:400;
+    font-size:32px;
+    color:var(--yew);
+    line-height:1.15;
+    margin-bottom:22px;
+    text-align:center;
+  }
+  .about-body p{
+    color:var(--stone);
+    font-size:17px;
+    line-height:1.6;
+    max-width:none;
+    text-align:justify;
+    hyphens:auto;
+  }
+  .about-body p + p{margin-top:1em;}
+
+  .facts{
+    margin-top:44px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--rule);
+    border:1px solid var(--rule);
+  }
+
+  /* ---------- this week ---------- */
+  .thisweek{padding:0 0 88px;}
+  .thisweek-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    margin-bottom:32px;
+  }
+  .thisweek-head h2{margin:0;}
+  .thisweek-head a{
+    font-size:13.5px; font-weight:600; color:var(--bronze-deep); text-decoration:none;
+  }
+  .thisweek-head a:hover{color:var(--yew);}
+  .event-list{border-top:1px solid var(--rule);}
+  .event-row{
+    display:flex; align-items:center; gap:24px;
+    padding:22px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .event-date{
+    flex-shrink:0;
+    width:56px;
+    text-align:center;
+  }
+  .event-date .day{
+    font-family:'Source Serif 4', serif;
+    font-size:26px;
+    color:var(--yew);
+    line-height:1;
+  }
+  .event-date .month{
+    display:block;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--bronze-deep);
+    font-weight:600;
+    margin-top:4px;
+  }
+  .event-body{flex:1; min-width:0;}
+  .event-body .title{
+    font-size:16px; font-weight:500; color:var(--yew);
+  }
+  .event-body .meta{
+    font-size:13px; color:var(--stone); margin-top:3px;
+  }
+  .hero-events{
+    border-top:1px solid var(--rule);
+    border-bottom:none;
+    margin-top:22px;
+  }
+  .hero-events .event-row{
+    padding:14px 0;
+  }
+  .hero-events .event-row:last-child{
+    border-bottom:1px solid var(--rule);
+  }
+  .hero-events .event-date{width:44px;}
+  .hero-events .event-date .day{font-size:20px;}
+  .hero-events .title{font-size:14.5px;}
+  .hero-events .meta{font-size:12.5px;}
+  .fact{
+    background:var(--parchment);
+    padding:26px 22px;
+  }
+  .fact .num{
+    font-family:'Source Serif 4', serif;
+    font-weight:600;
+    font-size:12px;
+    color:var(--bronze-deep);
+    letter-spacing:0.06em;
+  }
+  .fact .label{
+    font-family:'Source Serif 4', serif;
+    font-size:19px;
+    color:var(--yew);
+    margin-top:8px;
+    line-height:1.25;
+  }
+
+  footer{
+    border-top:1px solid var(--rule);
+    padding:28px 0;
+  }
+  footer .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:'Source Serif 4', serif;
+    font-size:11.5px;
+    color:var(--stone);
+    letter-spacing:0.04em;
+  }
+
+  @media (max-width:780px){
+    .hero-grid, .about-head{grid-template-columns:1fr;}
+    .arch-frame{order:-1; aspect-ratio:16/10;}
+    h1.display{font-size:38px;}
+    .navlinks{display:none;}
+    .nav-toggle{display:flex;}
+    .facts{grid-template-columns:1fr;}
+    .event-row{gap:16px;}
+    .event-date{width:44px;}
+    .event-date .day{font-size:21px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="brand" href="index.html">
+      <img class="shell-mark" src="images/shell-mark.png" alt="" aria-hidden="true">
+      <span class="brand-text">St James the Great<span>East Malling</span></span>
+    </a>
+    <ul class="navlinks">
+      <li><a href="about.html">About</a></li>
+      <li><a href="calendar.html">Calendar</a></li>
+      <li><a href="#">Give</a></li>
+      <li><a href="life-events.html">Life events</a></li>
+      <li><a href="safeguarding.html">Safeguarding</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-panel" id="mobilePanel">
+    <a href="about.html">About</a>
+    <a href="calendar.html">Calendar</a>
+    <a href="#">Give</a>
+    <a href="life-events.html">Life events</a>
+    <a href="safeguarding.html">Safeguarding</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">Church of England · Bradbourne Benefice</div>
+      <h1 class="display">A parish church<br>for <em>everyone</em></h1>
+      <p class="lede">St James the Great is a friendly, liberal and inclusive church that welcomes everyone. We are proud to be members of the <a href="https://www.inclusive-church.org/" class="inline-link">Inclusive Church</a> movement, and we encourage preaching that is solidly linked to real life experiences. We are part of the Bradbourne Benefice together with our sister-church of <a href="https://www.achurchnearyou.com/church/9956/" class="inline-link">Holy Trinity Larkfield</a>.</p>
+      <div class="event-list hero-events" id="eventList">
+        <div class="event-row event-loading">
+          <div class="event-body"><div class="meta">Loading this week's events…</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="arch-frame">
+      <img src="images/hero-home.jpg" alt="St James the Great, East Malling">
+      <div class="cap">Church Walk, East Malling, Kent ME19 6AG</div>
+    </div>
+  </div>
+</section>
+
+<section class="note-block wrap">
+  <div class="placeholder-note"><strong>Did you know?</strong> St James the Great is open to visitors and as a warm space on Wednesdays between 10:00am and 1:00pm, so come along for a visit. You can even grab one of our guide books and a tour!</div>
+</section>
+
+<div class="shell-divider">
+  <img class="shell-mark" src="images/shell-mark.png" alt="" aria-hidden="true">
+</div>
+
+<section class="about wrap">
+  <h2 class="section-title">We have a strong musical tradition.</h2>
+  <div class="about-body">
+    <p>St James the Great has a well-trained, robed choir made up of men, women and young people. The choir is open to anyone who enjoys singing and wants lively and fun musical training. We are affiliated to the Royal School of Church Music.</p>
+    <p>A regular band of bell ringers practice on Thursday evenings and ring on Sunday mornings before service. Our tower welcomes newcomers (we offer training for new ringers) and seasoned ringers alike.</p>
+    <p>St James the Great is regularly used as a concert venue by our friends, the <a href="http://www.eastmallingsingers.co.uk/" class="inline-link">East Malling Singers</a>, as well as by other groups.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>St James the Great · East Malling</span>
+    <span>&copy; PCC SJTG 2026</span>
+  </div>
+</footer>
+
+<script>
+  var toggle = document.getElementById('navToggle');
+  var panel = document.getElementById('mobilePanel');
+  toggle.addEventListener('click', function(){
+    var isOpen = panel.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+
+  // ---------- live "next 3 events" feed ----------
+  var SHEET_ID = '167pIjeBD6EWXWVl7Xgdal_otZyrSYKVrX0IkJUxtvFA';
+  var SHEET_NAME = 'Upcoming events';
+  var GVIZ_URL = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID +
+    '/gviz/tq?tqx=out:json&sheet=' + encodeURIComponent(SHEET_NAME);
+  var DESCRIPTION_LIMIT = 100;
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  function parseGvizResponse(text){
+    var start = text.indexOf('{');
+    var end = text.lastIndexOf('}');
+    if (start === -1 || end === -1) throw new Error('Unexpected response format');
+    return JSON.parse(text.substring(start, end + 1));
+  }
+
+  function cellText(cell){
+    if (!cell) return '';
+    if (typeof cell.f === 'string' && cell.f.length) return cell.f;
+    if (cell.v === null || cell.v === undefined) return '';
+    return String(cell.v);
+  }
+
+  // Combines a gviz Date cell (day) and a gviz DateTime cell (time-of-day)
+  // into one real Date object, so events can be compared against "now".
+  function combineDateAndTime(dateCell, timeCell){
+    var y = 1970, mo = 0, d = 1;
+    if (dateCell && typeof dateCell.v === 'string' && dateCell.v.indexOf('Date(') === 0){
+      var dp = dateCell.v.substring(5, dateCell.v.length - 1).split(',').map(Number);
+      y = dp[0]; mo = dp[1]; d = dp[2] || 1;
+    }
+    var h = 0, mi = 0;
+    if (timeCell && typeof timeCell.v === 'string' && timeCell.v.indexOf('Date(') === 0){
+      var tp = timeCell.v.substring(5, timeCell.v.length - 1).split(',').map(Number);
+      h = tp[3] || 0; mi = tp[4] || 0;
+    }
+    return new Date(y, mo, d, h, mi);
+  }
+
+  function truncate(text, limit) {
+    if (!text) return '';
+    if (text.length <= limit) return text;
+    return text.slice(0, limit).replace(/\s+\S*$/, '') + '…';
+  }
+
+  function formatTime(d) {
+    var h = d.getHours(), m = d.getMinutes();
+    var ampm = h >= 12 ? 'pm' : 'am';
+    h = h % 12; if (h === 0) h = 12;
+    return h + (m ? ':' + (m < 10 ? '0' : '') + m : '') + ampm;
+  }
+
+  function renderEvents(rows) {
+    var list = document.getElementById('eventList');
+    var now = new Date();
+
+    var upcoming = rows
+      .filter(function(e){ return e.dt >= now; })
+      .sort(function(a, b){ return a.dt - b.dt; })
+      .slice(0, 3);
+
+    if (upcoming.length === 0) {
+      list.innerHTML = '<div class="event-row event-loading"><div class="event-body"><div class="meta">No upcoming events listed right now.</div></div></div>';
+      return;
+    }
+
+    list.innerHTML = upcoming.map(function(e){
+      var desc = truncate(e.description, DESCRIPTION_LIMIT);
+      return '' +
+        '<div class="event-row">' +
+          '<div class="event-date"><span class="day">' + e.dt.getDate() + '</span><span class="month">' + MONTHS[e.dt.getMonth()] + '</span></div>' +
+          '<div class="event-body">' +
+            '<div class="title">' + e.title + '</div>' +
+            '<div class="meta">' + formatTime(e.dt) + ' · ' + e.location + '</div>' +
+            (desc ? '<div class="meta">' + desc + '</div>' : '') +
+          '</div>' +
+        '</div>';
+    }).join('');
+  }
+
+  fetch(GVIZ_URL)
+    .then(function(res){
+      if (!res.ok) throw new Error('Sheet request failed (' + res.status + ')');
+      return res.text();
+    })
+    .then(function(text){
+      var data = parseGvizResponse(text);
+      var table = data.table;
+      if (!table || !table.rows) throw new Error('No data returned');
+
+      var rows = table.rows
+        .map(function(r){
+          var c = r.c || [];
+          return {
+            dt: combineDateAndTime(c[3], c[4]),
+            title: cellText(c[1]),
+            location: cellText(c[2]),
+            description: cellText(c[5])
+          };
+        })
+        .filter(function(e){ return e.title; });
+
+      renderEvents(rows);
+    })
+    .catch(function(err){
+      console.error('Could not load events feed:', err);
+      var list = document.getElementById('eventList');
+      list.innerHTML = '<div class="event-row event-loading"><div class="event-body"><div class="meta">Couldn\'t load events right now — please check back shortly.</div></div></div>';
+    });
+</script>
+
+</body>
+</html>
